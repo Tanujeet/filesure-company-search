@@ -41,7 +41,7 @@ npm run dev
 npm test
 ```
 
-`tests/every-company.test.ts` searches for all 600 companies by name and number, every old name, and about 25,000 misspelt names. Every push to `main` runs the tests first and goes live only if they pass.
+`tests/every-company.test.ts` searches for all 600 companies by name and number, every old name, and about 9,200 misspelt names. Every push to `main` runs the tests first and goes live only if they pass.
 
 ## AI chats
 
