@@ -111,6 +111,11 @@ describe("empty, wrong and very long input", () => {
     expect(onlyClose).toBe(true);
     expect(hits.every((h) => h.company.name.startsWith("Bluepeak") || h.company.oldName.startsWith("Bluepeak"))).toBe(true);
   });
+  test("very long input is cut at a whole word", () => {
+    const { hits, onlyClose } = find("kaveriya trading ".repeat(300));
+    expect(onlyClose).toBe(false);
+    expect(hits[0].company.name).toBe("Kaveriya Trading Private Limited");
+  });
   test("very long input is quick and safe", () => {
     const start = performance.now();
     find("kaveriya trading ".repeat(5000));

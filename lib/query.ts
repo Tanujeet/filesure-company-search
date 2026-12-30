@@ -28,7 +28,9 @@ const LEGAL = new Set([...PRIVATE, "limited", "ltd", "company", "co"]);
 const CIN = /[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}/;
 
 export function parseQuery(input: string): Query {
-  const text = input.trim().slice(0, MAX_QUERY);
+  let text = input.trim();
+  // Too long: keep the first part, without a half-cut last word.
+  if (text.length > MAX_QUERY) text = text.slice(0, MAX_QUERY).replace(/\s+\S*$/, "");
   if (!text) return { kind: "empty" };
 
   const all = words(text);
