@@ -45,4 +45,7 @@ npm test
 
 ## AI chats
 
-The full chat is in [`ai-chats`](ai-chats), exported from the original session file by `scripts/export-chat.mjs`.
+In [`ai-chats`](ai-chats), exported from the original Claude Code session files by `scripts/export-chat.mjs`:
+
+- `00-first-questions.md`: the project part of an earlier chat. The rest of that chat is a private job search and is left out.
+- `01-build-company-search.md`: the full chat in which this page was built.
